@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Report | Hematovision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-wrapper">
+        <header class="app-header">
+            <div class="logo">🔬 Hematovision</div>
+        </header>
+
+        <main class="container result-container">
+            <div class="result-card">
+                <div class="result-header">
+                    <h1>Analysis Complete</h1>
+                    <p>Microscopic Blood Cell Classification Report</p>
+                </div>
+                
+                <div class="classification-grid">
+                    <!-- Left: Result Details -->
+                    <div class="details-section">
+                        <div class="prediction-box">
+                            <span class="label">Detected Cell Type</span>
+                            <h2 class="prediction-value">{{ prediction }}</h2>
+                        </div>
+
+                        <div class="confidence-box">
+                            <div class="confidence-header">
+                                <span class="label">Confidence Score</span>
+                                <span class="confidence-value">{{ confidence }}</span>
+                            </div>
+                            <!-- Assuming confidence is a string like "95.50%", strip % for width -->
+                             {% set conf_val = confidence | replace('%', '') | float %}
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: {{ conf_val }}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <h3>About this Cell Type</h3>
+                            <div class="info-content">
+                                {% if prediction == "RBC" %}
+                                    <p><strong>Red Blood Cells (Erythrocytes)</strong> carry oxygen to tissues. They create the red color of blood.</p>
+                                {% elif prediction == "WBC" %}
+                                    <p><strong>White Blood Cells (Leukocytes)</strong> protect the body against infectious diseases and foreign invaders.</p>
+                                {% elif prediction == "Platelet" %}
+                                    <p><strong>Platelets (Thrombocytes)</strong> are small cell fragments involved in blood clotting.</p>
+                                {% else %}
+                                    <p>Analysis complete regarding {{ prediction }}.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="action-area">
+                            <a href="{{ url_for('home') }}" class="btn-primary">Analyze Another Sample</a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Image Preview -->
+                    <div class="image-section">
+                        <div class="image-wrapper">
+                            <!-- Ensure image path matches app.py logic -->
+                            <img src="{{ url_for('static', filename='images/' + image_file) }}" alt="Analyzed Blood Cell" class="analyzed-image">
+                        </div>
+                        <div class="file-name">Source: {{ image_file }}</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Hematovision Team. AI-Powered Diagnostics.</p>
+        </footer>
+    </div>
+</body>
+</html>
